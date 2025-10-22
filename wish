@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday Daa 💕</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(to bottom, #fdeff9, #ecf4ff);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      color: #ff7bac;
+      margin-bottom: 10px;
+      text-shadow: 0 0 10px rgba(255, 122, 172, 0.6);
+    }
+
+    .cake {
+      position: relative;
+      width: 200px;
+      height: 150px;
+      background: #ffe0ec;
+      border-radius: 10px;
+      box-shadow: 0 6px 0 #f7b3c2;
+    }
+
+    .icing {
+      position: absolute;
+      top: 0;
+      width: 100%;
+      height: 40px;
+      background: #ff9ecb;
+      border-radius: 10px 10px 0 0;
+    }
+
+    .candle {
+      position: absolute;
+      width: 10px;
+      height: 40px;
+      background: #160d08;
+      border-radius: 5px;
+      top: -40px;
+      cursor: pointer;
+    }
+
+    .flame {
+      position: absolute;
+      top: -15px;
+      left: 2px;
+      width: 8px;
+      height: 12px;
+      background: radial-gradient(circle at 50% 50%, #fff6b3, #ff9900, #ff6600);
+      border-radius: 50%;
+      animation: flicker 0.3s infinite, glow 1.2s ease-in-out infinite alternate;
+      box-shadow: 0 0 10px #ff9900, 0 0 20px #ff6600, 0 0 40px #ff3300;
+    }
+
+    @keyframes glow {
+      from {
+        box-shadow: 0 0 10px #ff9900, 0 0 20px #ff6600, 0 0 30px #ff3300;
+      }
+      to {
+        box-shadow: 0 0 20px #ffcc33, 0 0 30px #ff9933, 0 0 50px #ff6600;
+      }
+    }
+
+    @keyframes flicker {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.9; }
+      50% { transform: scale(1.1) rotate(2deg); opacity: 1; }
+    }
+
+    .message {
+      margin-top: 30px;
+      font-size: 1.3em;
+      color: #ff80a6;
+      opacity: 0;
+      transition: opacity 2s ease;
+    }
+
+    .confetti {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: fall 3s linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    .fade-in {
+      animation: fadeIn 3s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body class="fade-in">
+  <h1>🎂 Happy Birthday Daa 💕</h1>
+  <h2>Every candle I light is a wish for your happiness.<br>Happy Birthday Daa 💞</h2>
+  <h3>💝 Love u sooo much 🌟</h3>
+
+  <div class="cake">
+    <div class="icing"></div>
+    <div class="candle" style="left: 50px;"><div class="flame"></div></div>
+    <div class="candle" style="left: 95px;"><div class="flame"></div></div>
+    <div class="candle" style="left: 140px;"><div class="flame"></div></div>
+  </div>
+
+  <div class="message">Happy Birthday Alex 💕 From Vanilla</div>
+
+  <!-- 🎶 Background Music -->
+  <audio id="bg-music" autoplay loop>
+    <source src="https://cdn.pixabay.com/download/audio/2023/03/07/audio_6a6238b1da.mp3?filename=romantic-piano-141300.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const candles = document.querySelectorAll('.candle');
+    const message = document.querySelector('.message');
+    const music = document.getElementById('bg-music');
+
+    // fade in music when page loads
+    music.volume = 0;
+    const fadeIn = setInterval(() => {
+      if (music.volume < 0.5) {
+        music.volume += 0.02;
+      } else {
+        clearInterval(fadeIn);
+      }
+    }, 200);
+
+    candles.forEach(candle => {
+      candle.addEventListener('click', () => {
+        const flame = candle.querySelector('.flame');
+        if (flame) flame.remove();
+
+        const remaining = document.querySelectorAll('.flame').length;
+        if (remaining === 0) {
+          message.style.opacity = 1;
+          startConfetti();
+        }
+      });
+    });
+
+    // ✅ Fixed confetti function
+    function startConfetti() {
+      for (let i = 0; i < 60; i++) {
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti');
+        confetti.style.background = `hsl(${Math.random() * 360}, 80%, 70%)`;
+        confetti.style.left = Math.random() * window.innerWidth + 'px';
+        confetti.style.top = '-10px';
+        confetti.style.animationDuration = 2 + Math.random() * 3 + 's';
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 5000);
+      }
+    }
+  </script>
+</body>
+</html>
